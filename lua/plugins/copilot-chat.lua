@@ -7,7 +7,7 @@ return {
 		build = "make tiktoken",
 		cmd = { "CopilotChatOpen", "CopilotChat" },
 		opts = {
-			model = "gpt-4.1",
+			model = "claude-haiku-4.5",
 			temperature = 0.1,
 			window = {
 				layout = "vertical",

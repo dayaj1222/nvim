@@ -6,7 +6,7 @@ return {
 			"lua_ls",
 			"rust_analyzer",
 			"biome",
-			"basedpyright",
+			"ty",
 			"ts_ls",
 			"stylua",
 			"tailwindcss",
@@ -15,6 +15,7 @@ return {
 			"bashls",
 			"clangd",
 			"gopls",
+			"marksman",
 		},
 	},
 	dependencies = {

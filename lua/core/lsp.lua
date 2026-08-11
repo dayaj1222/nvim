@@ -14,27 +14,17 @@ vim.lsp.config("lua_ls", {
 	},
 })
 
-vim.lsp.config("basedpyright", {
-	cmd = { "basedpyright-langserver", "--stdio" },
+vim.lsp.config("ty", {
+	cmd = { "ty", "server" },
 	filetypes = { "python" },
 	root_markers = {
+		"ty.toml",
 		"pyproject.toml",
 		"setup.py",
 		"setup.cfg",
 		"requirements.txt",
 		"Pipfile",
-		"pyrightconfig.json",
 		".git",
-	},
-	settings = {
-		basedpyright = {
-			analysis = {
-				autoSearchPaths = true,
-				useLibraryCodeForTypes = true,
-				diagnosticMode = "openFilesOnly", -- or "workspace"
-				typeCheckingMode = "basic", -- or "strict"
-			},
-		},
 	},
 })
 
@@ -117,8 +107,23 @@ vim.lsp.config("clangd", {
 	},
 })
 
+vim.lsp.config("marksman", {
+	cmd = { "marksman" },
+	filetypes = { "markdown" },
+	root_markers = { ".marksman.toml", ".git" },
+})
+
+vim.lsp.config("tailwindcss", {
+	cmd = { vim.fn.stdpath("data") .. "/mason/bin/tailwindcss-language-server", "--stdio" },
+	filetypes = {
+		"html", "css", "javascript", "javascriptreact",
+		"typescript", "typescriptreact", "vue", "svelte",
+		"astro", "blade", "scss", "sass", "less",
+	},
+})
+
 vim.lsp.enable({
-	"basedpyright",
+	"ty",
 	"ts_ls",
 	"lua_ls",
 	"cssls",
@@ -126,8 +131,9 @@ vim.lsp.enable({
 	"tailwindcss",
 	"rust_analyzer",
 	"clangd",
-	"bash-ls",
+	"bashls",
 	"gopls",
+	"marksman",
 })
 
 vim.diagnostic.config({

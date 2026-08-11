@@ -11,6 +11,9 @@ return {
 		require("mini.files").setup()
 		require("mini.move").setup()
 		require("mini.icons").setup()
+		require("mini.diff").setup()
+		require("mini.jump2d").setup({ mappings = { start_jumping = "" } })
+		require("mini.sessions").setup()
 
 		require("mini.statusline").setup()
 		require("mini.tabline").setup()

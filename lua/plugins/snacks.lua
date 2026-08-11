@@ -37,6 +37,7 @@ return {
 						desc = "Find Project",
 						action = ":lua Snacks.dashboard.pick('projects')",
 					},
+					{ icon = " ", key = "s", desc = "Restore Session", section = "session" },
 					{
 						icon = "󰒲 ",
 						key = "l",

@@ -4,9 +4,14 @@ return {
 	build = ":TSUpdate",
 	config = function()
 		require("nvim-treesitter.config").setup({
-			ensure_installed = {
-				"bash",
-				"css",
+		ensure_installed = {
+			"bash",
+			"css",
+			"dockerfile",
+			"go",
+			"gomod",
+			"gosum",
+			"gowork",
 				"html",
 				"javascript",
 				"json",

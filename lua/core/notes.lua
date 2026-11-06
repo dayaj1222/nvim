@@ -26,7 +26,7 @@ local function load_template_body(kind)
 end
 
 vim.api.nvim_create_autocmd("BufNewFile", {
-    pattern = NOTES_DIR .. "/*.md",
+    pattern = { NOTES_DIR .. "/*.md", NOTES_DIR .. "/**/*.md" },
     group = vim.api.nvim_create_augroup("NotesTemplates", { clear = true }),
     callback = function()
         local kind = vim.env.NOTE_KIND or "default"

@@ -16,15 +16,18 @@ return {
 			rust = { "rustfmt" },
 			c = { "clang-format" },
 			cpp = { "clang-format" },
-			bash = { "beautysh" },
-			sh = { "beautysh" },
-			zsh = { "beautysh" },
-			ksh = { "beautysh" },
-			go = { "gofmt" },
+		bash = { "shfmt" },
+		sh = { "shfmt" },
+		zsh = { "shfmt" },
+		ksh = { "shfmt" },
+		go = { "goimports", "gofumpt" },
+		dockerfile = { "dockerfmt" },
 		},
 		format_on_save = {
 			timeout_ms = 2000,
-			lsp_fallback = true,
+			-- Use an LSP formatter only when no configured external formatter
+			-- applies. `lsp_fallback` is not a current Conform option.
+			lsp_format = "fallback",
 		},
 	},
 }

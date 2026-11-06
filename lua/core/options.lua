@@ -16,7 +16,7 @@ vim.o.relativenumber = true -- Relative line numbers
 vim.o.cursorline = true -- Highlight current line
 vim.o.termguicolors = true -- True color support
 vim.o.signcolumn = "yes" -- Always show sign column
-vim.o.scrolloff = 2 -- Keep 8 lines visible when scrolling
+vim.o.scrolloff = 2 -- Keep 2 lines visible when scrolling
 vim.o.sidescrolloff = 8 -- Horizontal scroll buffer
 
 -- ───────────────────────────────
@@ -42,6 +42,8 @@ vim.o.writebackup = false
 vim.o.swapfile = false
 vim.o.undofile = true -- Persistent undo
 vim.o.undodir = vim.fn.stdpath("data") .. "/undo"
+-- Neovim won't write undo files if the dir doesn't exist (silent failure)
+vim.fn.mkdir(vim.o.undodir, "p")
 
 -- ───────────────────────────────
 -- Splits

@@ -5,7 +5,16 @@ vim.g.maplocalleader = "//"
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Exit insert mode" })
 
 -- Window navigation
+vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Window left" })
+vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Window down" })
+vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Window up" })
+vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Window right" })
 
+-- Buffer navigation (buffers, not tabpages)
+vim.keymap.set("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
+vim.keymap.set("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Prev buffer" })
+vim.keymap.set("n", "<leader>bd", "<cmd>bdelete<CR>", { desc = "Close buffer" })
+vim.keymap.set("n", "<leader>bo", "<cmd>%bd|e#|bd#<CR>", { desc = "Close other buffers" })
 
 vim.keymap.set("n", "<leader>o", "<cmd>b#<CR>", { desc = "󰮲 Switch to alternate buffer" })
 
@@ -65,24 +74,6 @@ vim.keymap.set("n", "<leader>e", function()
 	require("mini.files").open()
 end, { desc = "󰙅 File Explorer" })
 
--- Copilot Chat keymaps
-local copilot_keymaps = {
-	{ { "n", "v" }, "<leader>cc", ":CopilotChat ", " Copilot Chat" },
-	{ { "n", "v" }, "<leader>co", ":CopilotChatOpen<CR>", " Open Copilot Chat" },
-	{ "n", "<leader>cx", ":CopilotChatClose<CR>", " Close Copilot Chat" },
-	{ "n", "<leader>ct", ":CopilotChatToggle<CR>", " Toggle Copilot Chat" },
-	{ "n", "<leader>cs", ":CopilotChatStop<CR>", " Stop Copilot Chat output" },
-	{ "n", "<leader>cr", ":CopilotChatReset<CR>", " Reset Copilot Chat window" },
-	{ "n", "<leader>cp", ":CopilotChatPrompts<CR>", " View Copilot Chat prompts" },
-	{ "n", "<leader>cm", ":CopilotChatModels<CR>", " View Copilot Chat models" },
-	{ "n", "<leader>cv", ":CopilotChatSave ", " Save Copilot Chat history" },
-	{ "n", "<leader>cl", ":CopilotChatLoad ", " Load Copilot Chat history" },
-}
-
-for _, map in ipairs(copilot_keymaps) do
-	vim.keymap.set(map[1], map[2], map[3], { desc = map[4] })
-end
-
 vim.keymap.set({ "n", "x", "o" }, "f", function()
 	MiniJump2d.start(vim.tbl_deep_extend("force", MiniJump2d.builtin_opts.single_character, {
 		allowed_lines = { cursor_before = false },
@@ -118,5 +109,38 @@ vim.keymap.set({ "n", "x", "o" }, "<leader>w", function()
 	MiniJump2d.start(MiniJump2d.builtin_opts.word_start)
 end, { desc = "󰔄 Jump to word start" })
 
--- Markview checkbox toggle
-vim.keymap.set("n", "<leader>tc", "<cmd>Checkbox toggle<CR>", { desc = "Toggle checkbox" })
+local function toggle_markdown_checkbox(first_line, last_line)
+	if vim.bo.filetype ~= "markdown" then
+		vim.notify("Checkboxes can only be toggled in Markdown files", vim.log.levels.WARN)
+		return
+	end
+
+	local lines = vim.api.nvim_buf_get_lines(0, first_line - 1, last_line, false)
+	local found_checkbox = false
+	for index, line in ipairs(lines) do
+		local updated, count = line:gsub("%[([ xX%-])%]", function(state)
+			return state:lower() == "x" and "[ ]" or "[x]"
+		end, 1)
+		if count > 0 then
+			lines[index] = updated
+			found_checkbox = true
+		end
+	end
+
+	if found_checkbox then
+		vim.api.nvim_buf_set_lines(0, first_line - 1, last_line, false, lines)
+	else
+		vim.notify("No Markdown checkbox found", vim.log.levels.WARN)
+	end
+end
+
+vim.keymap.set("n", "<leader>tc", function()
+	local line = vim.api.nvim_win_get_cursor(0)[1]
+	toggle_markdown_checkbox(line, line)
+end, { desc = "Toggle Markdown checkbox" })
+
+vim.keymap.set("x", "<leader>tc", function()
+	local first_line = vim.fn.line("<")
+	local last_line = vim.fn.line(">")
+	toggle_markdown_checkbox(first_line, last_line)
+end, { desc = "Toggle Markdown checkboxes" })

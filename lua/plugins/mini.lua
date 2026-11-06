@@ -8,7 +8,12 @@ return {
 		require("mini.pairs").setup()
 		require("mini.align").setup()
 		require("mini.surround").setup()
-		require("mini.files").setup()
+		-- `ty` advertises an invalid empty-brace file-operation glob (`**/*.{}`).
+		-- Disable MiniFiles' optional LSP file-operation hooks so creating,
+		-- renaming, and deleting files remains reliable.
+		require("mini.files").setup({
+			options = { lsp_timeout = 0 },
+		})
 		require("mini.move").setup()
 		require("mini.icons").setup()
 		require("mini.diff").setup()

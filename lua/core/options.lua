@@ -2,11 +2,10 @@
 
 -- ───────────────────────────────
 -- General
-vim.o.encoding = "utf-8" -- Default file encoding
 vim.o.fileencoding = "utf-8"
 vim.o.mouse = "a" -- Enable mouse support
 vim.o.updatetime = 300 -- Faster completion and CursorHold
-vim.o.timeoutlen = 300 -- Key sequence timeout
+vim.o.timeoutlen = 1000 -- Key sequence timeout (time to finish a multi-key mapping like sa/sd/sr)
 vim.o.conceallevel = 2
 
 -- ───────────────────────────────
@@ -26,18 +25,14 @@ vim.o.shiftwidth = 4 -- Shift 4 spaces when indenting
 vim.o.tabstop = 4 -- A tab equals 4 spaces
 vim.o.softtabstop = 4
 vim.o.smartindent = true -- Auto-indent new lines
-vim.o.autoindent = true
 
 -- ───────────────────────────────
 -- Search
 vim.o.ignorecase = true -- Case insensitive search
 vim.o.smartcase = true -- Case-sensitive if capital letters
-vim.o.hlsearch = true -- Highlight matches
-vim.o.incsearch = true -- Incremental search
 
 -- ───────────────────────────────
 -- Backup & Undo
-vim.o.backup = false
 vim.o.writebackup = false
 vim.o.swapfile = false
 vim.o.undofile = true -- Persistent undo
@@ -51,11 +46,7 @@ vim.o.splitright = true -- Vertical splits to the right
 vim.o.splitbelow = true -- Horizontal splits below
 
 -- ───────────────────────────────
--- Performance
+-- Misc
 vim.o.showmode = false -- Disable mode since statusline shows it
 vim.o.completeopt = "menu,menuone,noselect"
--- ───────────────────────────────
--- File Explorer / Misc
-vim.o.backspace = "indent,eol,start" -- Make backspace behave like normal
-vim.o.wildmenu = true -- Command-line completion menu
 vim.o.wildmode = "longest:full,full"

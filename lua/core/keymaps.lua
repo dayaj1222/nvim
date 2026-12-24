@@ -4,23 +4,15 @@ vim.g.maplocalleader = "//"
 -- Exit insert more
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Exit insert mode" })
 
--- Window navigation
-vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Window left" })
-vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Window down" })
-vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Window up" })
-vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Window right" })
-
 -- Buffer navigation (buffers, not tabpages)
 vim.keymap.set("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
 vim.keymap.set("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Prev buffer" })
-vim.keymap.set("n", "<leader>bd", "<cmd>bdelete<CR>", { desc = "Close buffer" })
 vim.keymap.set("n", "<leader>bo", "<cmd>%bd|e#|bd#<CR>", { desc = "Close other buffers" })
-
-vim.keymap.set("n", "<leader>o", "<cmd>b#<CR>", { desc = "󰮲 Switch to alternate buffer" })
+vim.keymap.set("n", "<leader>o", "<cmd>b#<CR>", { desc = "Switch to alternate buffer" })
 
 -- Run current file (single-file scripts; use terminal for projects)
 local runners = {
-	python = "python3 %",
+	python = "uv run %",
 	lua = "lua %",
 	sh = "bash %",
 	js = "node %",
@@ -48,66 +40,16 @@ end
 vim.api.nvim_create_autocmd("FileType", {
 	callback = function(args)
 		if runners[vim.bo[args.buf].filetype] then
-			vim.keymap.set("n", "<leader>r", run_current_file, {
-				buffer = args.buf,
-				desc = "󰐊 Run current file",
-			})
+			vim.keymap.set("n", "<leader>r", run_current_file, { buf = args.buf, desc = "Run current file" })
 		end
 	end,
 })
 
--- Apply to already-open buffers on config load
-for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-	if runners[vim.bo[buf].filetype] then
-		vim.keymap.set("n", "<leader>r", run_current_file, {
-			buffer = buf,
-			desc = "󰐊 Run current file",
-		})
-	end
-end
-
 -- Delete without yanking
 vim.keymap.set("v", "x", '"_d', { desc = "Delete without yanking" })
 
--- Mini files
-vim.keymap.set("n", "<leader>e", function()
-	require("mini.files").open()
-end, { desc = "󰙅 File Explorer" })
-
-vim.keymap.set({ "n", "x", "o" }, "f", function()
-	MiniJump2d.start(vim.tbl_deep_extend("force", MiniJump2d.builtin_opts.single_character, {
-		allowed_lines = { cursor_before = false },
-	}))
-end, { desc = "󰔄 Jump forward to character" })
-vim.keymap.set({ "n", "x", "o" }, "F", function()
-	MiniJump2d.start(vim.tbl_deep_extend("force", MiniJump2d.builtin_opts.single_character, {
-		allowed_lines = { cursor_after = false },
-	}))
-end, { desc = "󰔄 Jump backward to character" })
-
--- Local sessions (per-project, saved as Session.vim in project root)
-vim.keymap.set("n", "<leader>Ss", function()
-	MiniSessions.write(MiniSessions.config.file)
-end, { desc = "󰉋 Save local session" })
-vim.keymap.set("n", "<leader>Sl", function()
-	MiniSessions.read(MiniSessions.config.file)
-end, { desc = "󰉋 Load local session" })
-vim.keymap.set("n", "<leader>Sd", function()
-	MiniSessions.delete()
-end, { desc = "󰉋 Delete session" })
-
--- Mini diff overlay
-vim.keymap.set("n", "<leader>uo", function()
-	MiniDiff.toggle_overlay()
-end, { desc = "󰨰 Toggle diff overlay" })
-
--- Mini jump2d
-vim.keymap.set({ "n", "x", "o" }, "<leader>j", function()
-	MiniJump2d.start(MiniJump2d.builtin_opts.single_character)
-end, { desc = "󰔄 Jump to character" })
-vim.keymap.set({ "n", "x", "o" }, "<leader>w", function()
-	MiniJump2d.start(MiniJump2d.builtin_opts.word_start)
-end, { desc = "󰔄 Jump to word start" })
+-- Plugin-owned keymaps (mini.files, mini.jump2d, mini.sessions, mini.diff)
+-- live in lua/plugins/mini.lua so they lazy-load with their plugin.
 
 local function toggle_markdown_checkbox(first_line, last_line)
 	if vim.bo.filetype ~= "markdown" then

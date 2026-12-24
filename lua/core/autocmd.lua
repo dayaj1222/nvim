@@ -1,13 +1,11 @@
 -- Two space indentation in specific filetypes
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "html", "htmldjango", "typescriptreact", "javascriptreact", "jsx", "lua", "c", "cpp" },
+	pattern = { "html", "htmldjango", "typescriptreact", "javascriptreact", "lua", "c", "cpp" },
 	callback = function()
 		vim.opt_local.tabstop = 2
 		vim.opt_local.softtabstop = 2
 		vim.opt_local.shiftwidth = 2
-		vim.opt_local.expandtab = true
-		vim.opt_local.autoindent = true
-		vim.opt_local.smartindent = true
+		vim.opt_local.smartindent = true -- some indent scripts turn this off
 	end,
 })
 
@@ -16,6 +14,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking (copying) text",
 	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
 	callback = function()
-		vim.hl.on_yank()
+		vim.hl.hl_op()
 	end,
 })
